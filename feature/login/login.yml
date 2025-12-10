@@ -1,0 +1,46 @@
+openapi: 3.0.0
+info:
+  title: ''
+  version: ''
+tags:
+  - name: Login
+    description: Endpoints for login
+paths:
+  /public/api/{channelType}/login:
+    post:
+      operationId: login
+      tags:
+        - Login
+      summary: Login endpoint
+      parameters:
+        - $ref: '#/components/parameters/channelType'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthLoginRequest'
+        required: true
+      responses:
+        '204':
+          description: Successfully authenticated.
+        '400':
+          description: Login failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SystemMessageResponse'
+
+components:
+  schemas:
+    AuthLoginRequest:
+      type: object
+      properties:
+        username:
+          type: string
+          example: example.user@example.com
+        password:
+          type: string
+          example: examplePassword123
+      required:
+        - username
+        - password

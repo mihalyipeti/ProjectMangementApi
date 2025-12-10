@@ -1,0 +1,138 @@
+openapi: 3.0.0
+info:
+  title: ''
+  version: ''
+tags:
+  - name: Notification history
+    description: Endpoints for notification history
+paths:
+  /api/{channelType}/notifications:
+    parameters:
+      - $ref: '#/components/parameters/channelType'
+    get:
+      operationId: getNotifications
+      tags:
+        - Notification history
+      summary: Get notifications
+      parameters:
+        - $ref: '#/components/parameters/Pageable'
+        - $ref: '#/components/parameters/GetNotificationsFilters'
+
+      responses:
+        '200':
+          description: Return notifications
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationListResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/{channelType}/notifications/seen:
+    parameters:
+      - $ref: '#/components/parameters/channelType'
+    put:
+      operationId: updateNotificationsSeen
+      tags:
+        - Notification history
+      summary: Update notifications seen
+
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NotificationsSeenRequest'
+
+      responses:
+        '204':
+          description: Successful update
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+components:
+  schemas:
+    NotificationListResponse:
+      type: object
+      properties:
+        notifications:
+          type: array
+          items:
+            $ref: '#/components/schemas/NotificationDTO'
+        page:
+          $ref: '#/components/schemas/PageDTO'
+      required:
+        - notifications
+        - page
+
+    NotificationDTO:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 42
+        target:
+          type: string
+          maxLength: 2000
+        userDeviceId:
+          type: string
+          maxLength: 500
+        mediaType:
+          $ref: '#/components/schemas/NotificationMediaTypeEnum'
+        subject:
+          type: string
+        content:
+          type: string
+        sentTimestamp:
+          type: string
+          format: date-time
+        pushImageUrl:
+          type: string
+        seen:
+          type: boolean
+      required:
+        - id
+        - sentTimestamp
+        - seen
+
+    NotificationsSeenRequest:
+      type: object
+      properties:
+        notifications:
+          type: array
+          items:
+            $ref: '#/components/schemas/NotificationSeenDTO'
+      required:
+        - notifications
+
+    NotificationSeenDTO:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 42
+        seen:
+          type: boolean
+      required:
+        - id
+        - seen
+
+  parameters:
+    GetNotificationsFilters:
+      in: query
+      name: filters
+      schema:
+        type: object
+        properties:
+          seen:
+            type: boolean
+          target:
+            type: string
+          userDeviceId:
+            type: string
+            maxLength: 500

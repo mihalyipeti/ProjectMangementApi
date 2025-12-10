@@ -1,0 +1,127 @@
+openapi: 3.0.0
+info:
+  title: ''
+  version: ''
+tags:
+  - name: User recommendation
+    description: Endpoints for user recommendation
+paths:
+  /api/{channelType}/admin/user-recommendation:
+    parameters:
+    - $ref: '#/components/parameters/channelType'
+    post:
+      tags:
+      - User recommendation
+      summary: Recommend user data
+      operationId: recommendUserData
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserRecommendRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserRecommendResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/{channelType}/admin/user-recommendation/task/{taskId}:
+      parameters:
+      - $ref: '#/components/parameters/channelType'
+      get:
+        tags:
+        - User recommendation
+        summary: Recommend user task
+        operationId: recommendUserTask
+        parameters:
+          - name: taskId
+            in: path
+            required: true
+            schema:
+              type: integer
+        responses:
+          '200':
+            description: OK
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/AvailableDataResponse'
+          '400':
+            $ref: '#/components/responses/BadRequest'
+          '401':
+            $ref: '#/components/responses/Unauthorized'
+          '403':
+            $ref: '#/components/responses/Forbidden'
+
+  /api/{channelType}/admin/user-recommendation/{taskId}:
+    parameters:
+    - $ref: '#/components/parameters/channelType'
+    get:
+      tags:
+      - User recommendation
+      summary: Recommend user
+      operationId: recommendUser
+      parameters:
+        - name: taskId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserRecommendResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+components:
+  schemas:
+    UserRecommendRequest:
+      type: object
+      properties:
+        task:
+          $ref: '#/components/schemas/TaskResponse'
+        users:
+          type: array
+          items:
+            $ref: '#/components/schemas/AvailableUserResponse'
+
+    UserRecommendResponse:
+      type: object
+      properties:
+        recommendedUserId:
+          type: string
+
+    AvailableUserResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        currentLoad:
+          type: integer
+
+    AvailableDataResponse:
+      type: object
+      properties:
+        availableUsers:
+          type: array
+          items:
+            $ref: '#/components/schemas/AvailableUserResponse'
+        availableTask:
+         $ref: '#/components/schemas/TaskResponse'

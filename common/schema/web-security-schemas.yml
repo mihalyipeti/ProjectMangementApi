@@ -1,0 +1,41 @@
+openapi: 3.0.0
+info:
+  title: ''
+  version: ''
+paths: {}
+components:
+  securitySchemes:
+    ApplicationTypeAuth:
+      type: apiKey
+      in: header
+      name: X-APP-TYPE
+
+    ClientSessionCookieAuth:
+      type: apiKey
+      in: cookie
+      name: CLIENT-SESSION
+
+    ClientCSRFHeaderAuth:
+      type: apiKey
+      in: header
+      name: X-CLIENT-CSRF-TOKEN
+
+    AdminSessionCookieAuth:
+      type: apiKey
+      in: cookie
+      name: ADMIN-SESSION
+
+    AdminCSRFHeaderAuth:
+      type: apiKey
+      in: header
+      name: X-ADMIN-CSRF-TOKEN
+
+    PartnerSessionCookieAuth:
+      type: apiKey
+      in: cookie
+      name: PARTNER-SESSION
+
+    PartnerCSRFHeaderAuth:
+      type: apiKey
+      in: header
+      name: X-PARTNER-CSRF-TOKEN

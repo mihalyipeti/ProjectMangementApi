@@ -1,0 +1,104 @@
+openapi: 3.0.0
+info:
+  title: ''
+  version: ''
+tags:
+  - name: Device management
+    description: Endpoints for user device management
+paths:
+  /api/{channelType}/devices:
+    parameters:
+      - $ref: '#/components/parameters/channelType'
+    get:
+      operationId: getDevices
+      tags:
+        - Device management
+      summary: Get all devices
+      parameters:
+        - $ref: '#/components/parameters/Pageable'
+        - in: query
+          name: devicePlatform
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/DevicePlatform'
+
+      responses:
+        '200':
+          description: Return devices
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeviceListResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/{channelType}/devices/{deviceId}:
+    parameters:
+      - $ref: '#/components/parameters/channelType'
+    delete:
+      operationId: deleteDevice
+      tags:
+        - Device management
+      summary: Delete device
+      parameters:
+        - in: path
+          name: deviceId
+          required: true
+          description: ID of the device
+          schema:
+            type: integer
+            example: 42
+      responses:
+        '204':
+          description: Device successfully deleted
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+components:
+  schemas:
+    DeviceListResponse:
+      type: object
+      properties:
+        devices:
+          type: array
+          items:
+            $ref: '#/components/schemas/DeviceDTO'
+        page:
+          $ref: '#/components/schemas/PageDTO'
+      required:
+        - devices
+        - page
+
+    DeviceDTO:
+      title: DeviceDTO
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 42
+        devicePlatform:
+          $ref: '#/components/schemas/DevicePlatform'
+        deviceModel:
+          type: string
+          minLength: 1
+          maxLength: 500
+          example: 'Samsung Galaxy S9+'
+        osVersion:
+          type: string
+          minLength: 1
+          maxLength: 200
+          example: 'Android 10'
+        lastUsed:
+          type: string
+          format: date-time
+      required:
+        - id
+        - devicePlatform
+        - lastUsed

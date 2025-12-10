@@ -1,0 +1,52 @@
+openapi: 3.0.0
+info:
+  title: ''
+  version: ''
+tags:
+  - name: Hello
+    description: Endpoints for initalization of application prerequisites
+paths:
+  /{channelType}/hello/version:
+    parameters:
+      - $ref: '#/components/parameters/channelType'
+    get:
+      operationId: getVersion
+      tags:
+        - Hello
+      summary: Returns the version of the backend application
+      responses:
+        '200':
+          description: Returns the version
+          content:
+            text/plain:
+              schema:
+                type: string
+
+components:
+  schemas:
+    DeviceRequest:
+      title: DeviceRequest
+      type: object
+      properties:
+        userDeviceId:
+          type: string
+          minLength: 1
+          maxLength: 450
+          example: '440374960262670'
+        devicePlatform:
+          $ref: '#/components/schemas/DevicePlatform'
+        deviceModel:
+          type: string
+          minLength: 1
+          maxLength: 500
+          example: 'Samsung Galaxy S9+'
+        osVersion:
+          type: string
+          minLength: 1
+          maxLength: 200
+          example: 'Android 10'
+      required:
+        - userDeviceId
+        - devicePlatform
+        - deviceModel
+        - osVersion

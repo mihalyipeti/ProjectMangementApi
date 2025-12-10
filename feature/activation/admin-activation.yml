@@ -1,0 +1,103 @@
+openapi: 3.0.0
+info:
+  title: ''
+  version: ''
+tags:
+  - name: Admin activation
+    description: Endpoints for the admin activation
+
+paths:
+  /public/api/WEB/admin/admins/{activationCode}/activate:
+    post:
+      tags:
+        - Admin activation
+      summary: Activate admin user
+      operationId: activateAdmin
+      parameters:
+        - schema:
+            type: string
+          name: activationCode
+          in: path
+          description: Activation code
+          required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActivationRequest'
+      responses:
+        '204':
+          description: OK
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /public/api/WEB/admin/admins/{activationCode}:
+    get:
+      tags:
+        - Admin activation
+      summary: Get admin activation data
+      operationId: getAdminActivationData
+      parameters:
+        - schema:
+            type: string
+          name: activationCode
+          in: path
+          description: Activation code
+          required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminActivationResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+components:
+  schemas:
+    ActivationRequest:
+      title: ActivationRequest
+      type: object
+      properties:
+        password:
+          type: string
+          example: Password1234*
+        username:
+          type: string
+          example: testusername
+      required:
+        - password
+        - username
+
+    AdminActivationResponse:
+      title: AdminActivationResponse
+      type: object
+      properties:
+        firstName:
+          type: string
+          example: Kovács
+        lastName:
+          type: string
+          example: Ádám
+        email:
+          type: string
+          example: example@email.com
+          format: email
+        username:
+          type: string
+          minLength: 10
+          maxLength: 10
+          example: kissadam12
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+      required:
+        - firstName
+        - lastName
+        - email
+        - username
+        - role

@@ -1,0 +1,33 @@
+openapi: 3.0.0
+info:
+  title: ''
+  version: ''
+tags:
+  - name: Web client registration
+    description: Endpoints for the web client
+paths:
+  /public/api/WEB/client/clients:
+    post:
+      tags:
+        - Client registration
+      summary: Web client registration
+      description: Web client registration
+      operationId: registrationWeb
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClientRegistrationRequest'
+        required: true
+      parameters:
+        - in: query
+          name: captchaRequest
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaptchaRequest'
+      responses:
+        '201':
+          description: Successful registration
+        '400':
+          $ref: '#/components/responses/BadRequest'

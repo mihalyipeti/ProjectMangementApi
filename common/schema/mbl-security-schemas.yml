@@ -1,0 +1,11 @@
+openapi: 3.0.0
+info:
+  title: ''
+  version: ''
+paths: {}
+components:
+  securitySchemes:
+    ClientSessionCookieAuth:
+      type: apiKey
+      in: cookie
+      name: CLIENT-SESSION

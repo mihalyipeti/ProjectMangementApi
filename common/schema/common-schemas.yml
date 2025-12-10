@@ -1,0 +1,453 @@
+openapi: 3.0.0
+info:
+  title: ''
+  version: ''
+paths: {}
+components:
+  parameters:
+
+    channelType:
+      in: path
+      description: Abbreviation of the channel type (web or mbl)
+      required: true
+      name: channelType
+      schema:
+        $ref: '#/components/schemas/ChannelTypeAbbreviation'
+
+    UserDeviceId:
+      in: header
+      required: true
+      name: X-USER-DEVICE-ID
+      schema:
+        type: string
+
+    Pageable:
+      in: query
+      name: pageable
+      schema:
+        $ref: '#/components/schemas/Pageable'
+
+  schemas:
+
+    ApplicationVersion:
+      type: string
+
+    Pageable:
+      type: object
+      description: Pageable query parameters
+      properties:
+        page:
+          type: integer
+        size:
+          type: integer
+        sort:
+          type: string
+
+    SystemMessageResponse:
+      type: object
+      properties:
+        systemMessages:
+          type: array
+          items:
+            $ref: '#/components/schemas/SystemMessage'
+        exceptionTraceId:
+          type: string
+          description: UUID uniquely identifies the error, thus linking the error messages saved in the backend log and sent to the client.
+          example: 'adad5b31-5ac7-44c0-9cb3-a4d53feca371'
+      required:
+        - exceptionTraceId
+
+    SystemMessage:
+      type: object
+      properties:
+        level:
+          $ref: '#/components/schemas/SystemMessageLevel'
+        code:
+          type: string
+          description: Code of the error
+          example: 'error.component.issue'
+        params:
+          type: array
+          description: Parameters for the error code. This is optional and depends on the error type.
+          items:
+            type: string
+            example: exampleParam
+        message:
+          type: string
+          description: Message of the Error
+          example: 'Error happened!'
+        fieldName:
+          type: string
+          description: Present, If the type of the message is FIELD. Indicates which field was linked to the problem.
+          example: 'exampleField'
+        type:
+          $ref: '#/components/schemas/SystemMessageType'
+      required:
+        - level
+        - code
+        - message
+        - type
+
+    SystemMessageType:
+      type: string
+      enum:
+        - FIELD
+        - REQUEST
+      default: REQUEST
+      description: Type of the message. (FIELD or REQUEST)
+
+    SystemMessageLevel:
+      type: string
+      enum:
+        - INFO
+        - WARNING
+        - ERROR
+      default: ERROR
+      description: Level of the message. (INFO, WARNING or ERROR)
+
+    RoleEnum:
+      type: string
+      enum:
+        - ADMIN
+        - MANAGER
+        - VIEWER
+        - CLIENT
+        - PARTNER_USER
+        - SUPER_PARTNER_USER
+      description: Access level of the user
+
+    AuditLogEventResult:
+      type: string
+      enum:
+        - SUCCESS
+        - FAILURE
+      description: Result of the event
+
+    PageDTO:
+      type: object
+      required:
+        - totalPages
+        - totalElements
+        - currentPage
+      properties:
+        totalElements:
+          type: integer
+          format: int64
+          example: 25
+        totalPages:
+          type: integer
+          example: 5
+        currentPage:
+          type: integer
+          example: 1
+
+    FileStoreDTO:
+      type: object
+      properties:
+        fileName:
+          type: string
+          example: test.pdf
+        mimeType:
+          type: string
+          example: application/pdf
+        fileContent:
+          type: string
+          format: byte
+          description: Content of a Base64 encoded file
+      required:
+        - fileName
+        - mimeType
+        - fileContent
+
+    ChannelTypeAbbreviation:
+      type: string
+      enum:
+        - WEB
+        - MBL
+
+    DevicePlatform:
+      type: string
+      enum:
+        - ANDROID
+        - IOS
+        - HUAWEI
+        - BROWSER
+
+    UpdateLevel:
+      type: string
+      enum:
+        - NONE
+        - SOFT
+        - HARD
+
+    Channel:
+      type: string
+      enum:
+        - BROWSER
+        - MOBILE
+        - INTERNAL
+        - UNKNOWN
+
+    ApplicationType:
+      type: string
+      enum:
+        - ADMIN
+        - NONE
+
+    LocaleEnum:
+      type: string
+      enum:
+        - HU
+        - EN
+
+    TaxNumber:
+      type: string
+      example: "12345678-1-12"
+      pattern: '^[0-9]{8}-[0-9]-[0-9]{2}$'
+
+    PersonalIdentificationNumber:
+      type: string
+      example: "123456AB"
+      pattern: '^[0-9]{6}[A-Z]{2}$'
+
+    KshNumber:
+      type: string
+      example: "12345678-1234-123-12"
+      pattern: '^[0-9]{8}-[0-9]{4}-[0-9]{3}-[0-9]{2}$'
+
+    CompanyRegistrationNumber:
+      type: string
+      example: "12-12-123456"
+      pattern: '^[0-9]{2}-[0-9]{2}-[0-9]{6}$'
+
+    TaxIdentificationNumber:
+      type: string
+      example: "83456725"
+      pattern: '^[8][0-9]{7}$'
+
+    AddressCardNumber:
+      type: string
+      example: "1234AB"
+      pattern: '^[0-9]{4}[A-Z]{2}$'
+
+    ExpirationCookieName:
+      type: string
+      enum:
+      - "ADMIN-COOKIE-EXPIRATION"
+      - "CLIENT-COOKIE-EXPIRATION"
+      - "PARTNER-COOKIE-EXPIRATION"
+
+    CSRFTokenCookieName:
+      type: string
+      enum:
+      - "ADMIN-CSRF-TOKEN"
+      - "CLIENT-CSRF-TOKEN"
+      - "PARTNER-CSRF-TOKEN"
+
+    CSRFTokenHeaderName:
+      type: string
+      enum:
+      - "X-ADMIN-CSRF-TOKEN"
+      - "X-CLIENT-CSRF-TOKEN"
+      - "X-PARTNER-CSRF-TOKEN"
+
+    UserDeviceIdCookieName:
+      type: string
+      enum:
+      - "ADMIN-USER-DEVICE-ID"
+      - "CLIENT-USER-DEVICE-ID"
+      - "PARTNER-USER-DEVICE-ID"
+
+    SessionCookieName:
+      type: string
+      enum:
+      - "ADMIN-SESSION"
+      - "CLIENT-SESSION"
+      - "PARTNER-SESSION"
+
+    AuthHeaderName:
+      type: string
+      enum:
+      - "X-APP-TYPE"
+      - "X-USER-DEVICE-ID"
+
+    FilterDtos:
+      type: object
+      description: Filters
+      properties:
+        filters:
+          type: array
+          items:
+            $ref: '#/components/schemas/FilterDto'
+
+    FilterDto:
+      type: object
+      description: Object for filtering
+      properties:
+        propertyName:
+          type: string
+        recordName:
+          type: string
+        propertyType:
+          $ref: '#/components/schemas/FilterPropertyType'
+        relationType:
+           $ref: '#/components/schemas/RelationType'
+        value:
+          type: array
+          items:
+            type: string
+      required:
+        - propertyName
+        - recordName
+        - propertyType
+        - relationType
+        - value
+
+    SelectOptionGroup:
+      type: object
+      description: Options group for select drop-down
+      properties:
+        name:
+          type: string
+        value:
+          type: string
+        selectOptions:
+          type: array
+          items:
+            $ref: '#/components/schemas/SelectOption'
+      required:
+        - name
+        - selectOptions
+        - value
+
+    SelectOption:
+      type: object
+      description: Select option for group select drop-down
+      properties:
+        name:
+          type: string
+        value:
+          type: string
+      required:
+        - name
+        - value
+
+    RelationType:
+      type: string
+      enum:
+        - EQUALS
+        - NOT_EQUALS
+        - CONTAINS
+        - NOT_CONTAINS
+        - LESS_THAN_OR_EQUAL
+        - GREATER_THAN_OR_EQUAL
+        - FROM
+        - TO
+        - EXISTS
+        - NOT_EXISTS
+      description: Relation types of filters
+
+    FilterPropertyType:
+      type: string
+      enum:
+        - TEXT
+        - NUMBER
+        - DATE
+        - LOCAL_DATE
+        - SELECT
+        - GROUP_SELECT
+        - GROUP_NUMBER_SELECT
+        - AUTOCOMPLETE
+        - BOOLEAN
+        - DURATION
+        - TIME_COMPARE
+        - VERSION_COMPARE
+        - BOOLEAN_EXISTENCE
+        - LOCAL_DATE_COMPARE
+      description: Property types of filters
+
+    TimeCompareAttributes:
+      type: string
+      enum:
+        - DAY
+        - LAST_DAY
+        - WTD
+        - MTD
+        - YTD
+        - DAYS_7
+        - DAYS_30
+        - DAYS_90
+        - DAYS_365
+
+    FileType:
+      type: string
+      enum:
+        - UFID_LIST
+
+    CreatedEntityResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+      required:
+        - id
+
+    UserResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        username:
+          type: string
+          maxLength: 500
+        firstName:
+          type: string
+          maxLength: 500
+        lastName:
+          type: string
+          maxLength: 500
+
+    UsersResponse:
+      type: object
+      properties:
+        users:
+          type: array
+          items:
+            $ref: '#/components/schemas/UserResponse'
+
+  responses:
+
+    BadRequest:
+      description: Bad Request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/SystemMessageResponse'
+
+    Unauthorized:
+      description: Unauthorized
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/SystemMessageResponse'
+
+    Forbidden:
+      description: Forbidden
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/SystemMessageResponse'
+
+    NotFound:
+      description: Not Found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/SystemMessageResponse'
+
+    Created:
+      description: Created
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/CreatedEntityResponse'

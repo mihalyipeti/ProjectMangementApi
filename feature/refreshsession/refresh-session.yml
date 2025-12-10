@@ -1,0 +1,51 @@
+openapi: 3.0.0
+info:
+  title: ''
+  version: ''
+tags:
+  - name: Refresh session
+    description: Endpoints for refresh session
+paths:
+  /api/{channelType}/refresh-session:
+    parameters:
+      - $ref: '#/components/parameters/channelType'
+    post:
+      operationId: refreshSession
+      tags:
+        - Refresh session
+      summary: Refresh session of authenticated user
+      responses:
+        '204':
+          description: Successfully refreshed session
+        '400':
+          description: Refresh session failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SystemMessageResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/{channelType}/keep-alive:
+    parameters:
+      - $ref: '#/components/parameters/channelType'
+    post:
+      operationId: keepAlive
+      tags:
+        - Refresh session
+      summary: Lengthen the validity of the session of the authenticated user
+      responses:
+        '204':
+          description: Successful keep alive call
+        '400':
+          description: Keep alive failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SystemMessageResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'

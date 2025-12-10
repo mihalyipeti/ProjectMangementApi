@@ -1,0 +1,156 @@
+openapi: 3.0.0
+info:
+  title: ''
+  version: ''
+tags:
+  - name: Task management
+    description: Endpoints for task management
+paths:
+  /api/{channelType}/admin/task:
+    parameters:
+    - $ref: '#/components/parameters/channelType'
+    post:
+      tags:
+      - Task management
+      summary: Create task
+      operationId: createTask
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaskRequest'
+      responses:
+        '201':
+         description: CREATED
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/{channelType}/admin/tasks/{taskId}:
+      parameters:
+      - $ref: '#/components/parameters/channelType'
+      put:
+        tags:
+        - Task management
+        summary: Update task
+        operationId: updateTask
+        parameters:
+          - name: taskId
+            in: path
+            required: true
+            schema:
+              type: integer
+        requestBody:
+          required: true
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaskRequest'
+        responses:
+          '204':
+           description: NO CONTENT
+          '400':
+            $ref: '#/components/responses/BadRequest'
+          '401':
+            $ref: '#/components/responses/Unauthorized'
+          '403':
+            $ref: '#/components/responses/Forbidden'
+
+  /api/{channelType}/admin/tasks/priorities:
+      parameters:
+        - $ref: '#/components/parameters/channelType'
+      get:
+        operationId: getAllPriorities
+        tags:
+        - Task management
+        summary: Get all priorities
+        responses:
+          '200':
+            description: OK
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/TaskPrioritiesResponse'
+
+components:
+  schemas:
+    TaskRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 500
+        description:
+          type: string
+          maxLength: 500
+        deadline:
+          type: string
+          format: iso8601
+        assignedUserId:
+          type: string
+        projectId:
+          type: integer
+        status:
+          $ref: '#/components/schemas/TaskStatus'
+        priority:
+          $ref: '#/components/schemas/TaskPriority'
+
+    TaskResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+          maxLength: 500
+        description:
+          type: string
+        createdAt:
+          type: string
+          format: iso8601
+        lastModifiedAt:
+          type: string
+          format: iso8601
+        deadline:
+          type: string
+          format: iso8601
+        assignedUserId:
+          type: string
+        assignedUser:
+          $ref: '#/components/schemas/UserResponse'
+        status:
+          $ref: '#/components/schemas/TaskStatus'
+        priority:
+          $ref: '#/components/schemas/TaskPriority'
+
+    TaskStatus:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+          maxLength: 500
+
+    TaskPriority:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+          maxLength: 500
+        priority:
+          type: integer
+
+    TaskPrioritiesResponse:
+      type: object
+      properties:
+        priorities:
+          type: array
+          items:
+            $ref: '#/components/schemas/TaskPriority'

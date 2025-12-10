@@ -1,0 +1,11 @@
+.idea/
+openapi-web.yml
+openapi-mbl.yml
+openapi-backend.yml
+/api.iml
+
+### macOS ###
+# General
+.DS_Store
+.AppleDouble
+.LSOverride

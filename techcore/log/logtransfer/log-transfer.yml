@@ -1,0 +1,72 @@
+openapi: 3.0.0
+info:
+  title: ''
+  version: ''
+tags:
+  - name: Log transfer
+    description: Endpoints to send client side errors to backend
+paths:
+  /{channelType}/log-transfer:
+    parameters:
+      - $ref: '#/components/parameters/channelType'
+    post:
+      operationId: sendLog
+      tags:
+        - Log transfer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LogTransferRequest'
+        description: Log transfer request
+        required: true
+      responses:
+        '204':
+          description: Success
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+components:
+  schemas:
+    LogTransferRequest:
+      type: object
+      properties:
+        logs:
+          type: array
+          items:
+            $ref: '#/components/schemas/LogTransferDto'
+
+    LogTransferDto:
+      type: object
+      properties:
+        level:
+          $ref: '#/components/schemas/LogLevel'
+        timestamp:
+          type: string
+        location:
+          type: string
+        message:
+          type: string
+        additional:
+          type: array
+          items:
+            type: object
+      required:
+        - level
+        - timestamp
+        - location
+        - message
+
+    LogLevel:
+      type: string
+      enum:
+        - TRACE
+        - DEBUG
+        - INFO
+        - WARN
+        - ERROR
+        - FATAL

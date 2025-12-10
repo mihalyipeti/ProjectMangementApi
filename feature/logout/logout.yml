@@ -1,0 +1,29 @@
+openapi: 3.0.0
+info:
+  title: ''
+  version: ''
+tags:
+  - name: Logout
+    description: Endpoints for logout
+paths:
+  /api/{channelType}/logout:
+    parameters:
+      - $ref: '#/components/parameters/channelType'
+    post:
+      operationId: logout
+      tags:
+        - Logout
+      summary: Logout endpoint
+      responses:
+        '204':
+          description: Successfully logged out.
+        '400':
+          description: Logout failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SystemMessageResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'

@@ -1,0 +1,226 @@
+openapi: 3.0.0
+info:
+  title: ''
+  version: ''
+tags:
+  - name: Project management
+    description: Endpoints for project management
+paths:
+  /api/{channelType}/admin/projects/dropdown:
+    parameters:
+      - $ref: '#/components/parameters/channelType'
+    get:
+      operationId: getProjectsDropDownItems
+      tags:
+        - Project management
+      summary: Get projects as drop down items
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectDropDownItems'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/{channelType}/admin/projects/{projectId}:
+    parameters:
+      - $ref: '#/components/parameters/channelType'
+    get:
+      operationId: getProjectAgg
+      tags:
+        - Project management
+      summary: Get project and associated parameters
+      parameters:
+        - name: projectId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectResponseAgg'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/{channelType}/admin/project/{projectId}:
+    parameters:
+      - $ref: '#/components/parameters/channelType'
+    get:
+      operationId: getProject
+      tags:
+        - Project management
+      summary: Get project
+      parameters:
+        - name: projectId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/{channelType}/admin/project:
+    parameters:
+    - $ref: '#/components/parameters/channelType'
+    post:
+      tags:
+      - Project management
+      summary: Create project
+      operationId: createProject
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectRequest'
+      responses:
+        '201':
+         description: CREATED
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/{channelType}/admin/project/add-participants:
+    parameters:
+      - $ref: '#/components/parameters/channelType'
+    post:
+      tags:
+      - Project management
+      summary: Add participants to project
+      operationId: addParticipantsToProject
+      requestBody:
+        required: true
+        content:
+          application/json:
+           schema:
+            $ref: '#/components/schemas/AddParticipants'
+      responses:
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+components:
+  schemas:
+    ProjectDropDownItems:
+      type: object
+      properties:
+        projects:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProjectDropDownItem'
+      required:
+        - projects
+
+    ProjectDropDownItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+          maxLength: 100
+      required:
+        - id
+        - name
+
+    ProjectRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 500
+        description:
+         type: string
+         maxLength: 500
+      required:
+      - name
+      - description
+
+    ProjectResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+          maxLength: 500
+        description:
+          type: string
+          maxLength: 500
+        createdAt:
+          type: string
+          format: iso8601
+        lastModifiedAt:
+          type: string
+          format: iso8601
+        assignedUserIds:
+          type: array
+          items:
+            type: string
+        tasks:
+          type: array
+          items:
+           $ref: '#/components/schemas/TaskResponse'
+        status:
+          $ref: '#/components/schemas/ProjectStatus'
+        taskStatuses:
+          type: array
+          items:
+           $ref: '#/components/schemas/TaskStatus'
+
+    ProjectResponseAgg:
+      type: object
+      properties:
+        project:
+          $ref: '#/components/schemas/ProjectResponse'
+        assignedUsers:
+          $ref: '#/components/schemas/UsersResponse'
+
+    AddParticipants:
+      type: object
+      properties:
+        id:
+          type: integer
+        userIds:
+          type: array
+          items:
+           type: string
+
+    ProjectStatus:
+      type: string
+      enum:
+        - DRAFT
+        - ACTIVE
+        - ON_HOLD
+        - COMPLETED

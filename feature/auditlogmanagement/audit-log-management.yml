@@ -1,0 +1,155 @@
+openapi: 3.0.0
+info:
+  title: ''
+  version: ''
+tags:
+  - name: Admin audit log management
+    description: Endpoints for admin audit log management
+paths:
+  /api/WEB/admin/audit-logs/preload:
+    get:
+      tags:
+        - Admin audit log management
+      summary: Endpoint for getting audit logs preload
+      operationId: getAuditLogsPreload
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuditLogsPreloadResponse'
+
+  /api/WEB/admin/audit-logs:
+    post:
+      tags:
+        - Admin audit log management
+      summary: Get audit logs
+      operationId: getAuditLogs
+      parameters:
+        - $ref: '#/components/parameters/Pageable'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FilterDtos'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuditLogsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/WEB/admin/audit-log:
+      get:
+        tags:
+          - Admin audit log management
+        summary: Get audit log
+        operationId: getAuditLog
+        responses:
+          '200':
+            description: OK
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/AuditLogResponse'
+          '400':
+            $ref: '#/components/responses/BadRequest'
+          '401':
+            $ref: '#/components/responses/Unauthorized'
+          '403':
+            $ref: '#/components/responses/Forbidden'
+
+  /api/WEB/admin/audit-logs/export:
+      post:
+        tags:
+          - Admin audit log management
+        summary: Get audit logs export
+        operationId: generateAuditLogsExport
+        parameters:
+          - $ref: '#/components/parameters/Pageable'
+        requestBody:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FilterDtos'
+        responses:
+          '204':
+            description: No content
+          '400':
+            $ref: '#/components/responses/BadRequest'
+          '401':
+            $ref: '#/components/responses/Unauthorized'
+          '403':
+            $ref: '#/components/responses/Forbidden'
+
+components:
+  schemas:
+    AuditLogsPreloadResponse:
+      type: object
+      properties:
+        eventTypes:
+          type: array
+          items:
+            type: string
+      required:
+        - eventTypes
+
+    AuditLogsResponse:
+      type: object
+      properties:
+        auditLogs:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuditLogResponse'
+        page:
+          $ref: '#/components/schemas/PageDTO'
+      required:
+        - auditLogs
+        - page
+
+    AuditLogResponse:
+      type: object
+      properties:
+        eventType:
+          type: string
+        eventResult:
+            $ref: '#/components/schemas/AuditLogEventResult'
+        applicationType:
+            $ref: '#/components/schemas/ApplicationType'
+        requesterChannel:
+            $ref: '#/components/schemas/Channel'
+        requesterId:
+          type: string
+        requestArgs:
+          type: string
+        responseArgs:
+          type: string
+        traceId:
+          type: string
+        methodStartTimestamp:
+          type: string
+          format: date-time
+        methodEndTimestamp:
+          type: string
+          format: date-time
+        executionTime:
+          type: string
+          format: iso8601
+          description: Execution time expressed as an iso8601 duration
+          example: P1Y
+      required:
+        - eventType
+        - eventResult
+        - requestArgs
+        - methodStartTimestamp
+        - methodEndTimestamp
+        - executionTime
+        - responseArgs

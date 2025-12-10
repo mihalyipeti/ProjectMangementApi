@@ -1,0 +1,98 @@
+openapi: 3.0.0
+info:
+  title: ''
+  version: ''
+tags:
+  - name: Partner activation
+    description: Endpoints for the partner activation
+
+paths:
+  /public/api/WEB/partner/partners/{activationCode}/activate:
+    post:
+      tags:
+        - Partner activation
+      summary: Activate partner user
+      operationId: activatePartner
+      parameters:
+        - schema:
+            type: string
+          name: activationCode
+          in: path
+          description: Activation code
+          required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActivationRequest'
+      responses:
+        '204':
+          description: OK
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /public/api/WEB/partner/partners/{activationCode}:
+    get:
+      tags:
+        - Partner activation
+      summary: Get partner activation data
+      operationId: getPartnerActivationData
+      parameters:
+        - schema:
+            type: string
+          name: activationCode
+          in: path
+          description: Activation code
+          required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerActivationResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+components:
+  schemas:
+    ActivationRequest:
+      title: ActivationRequest
+      type: object
+      properties:
+        password:
+          type: string
+          example: Password1234*
+        username:
+          type: string
+          example: testusername
+      required:
+        - password
+        - username
+
+    PartnerActivationResponse:
+      title: PartnerActivationResponse
+      type: object
+      properties:
+        firstName:
+          type: string
+          example: Nagy
+        lastName:
+          type: string
+          example: László
+        email:
+          type: string
+          example: example@email.com
+          format: email
+        username:
+          type: string
+          example: laszlo12
+      required:
+        - firstName
+        - lastName
+        - email
+        - username

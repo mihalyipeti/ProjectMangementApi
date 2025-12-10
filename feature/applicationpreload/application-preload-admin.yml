@@ -1,0 +1,51 @@
+openapi: 3.0.0
+info:
+  title: ''
+  version: ''
+tags:
+  - name: Admin application preload
+    description: Endpoints for the admin application
+paths:
+  /api/WEB/admin/application-preload:
+    get:
+      operationId: preloadAdmin
+      tags:
+        - Admin application preload
+      summary: Admin browser preload data
+      responses:
+        '200':
+          description: Admin browser preload data sent
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminApplicationPreloadResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+components:
+  schemas:
+    AdminApplicationPreloadResponse:
+      type: object
+      properties:
+        username:
+          type: string
+          example: adminuser_1
+        roles:
+          type: array
+          items:
+            $ref: '#/components/schemas/RoleEnum'
+        privileges:
+          type: array
+          items:
+            type: string
+        sessionParams:
+          $ref: '#/components/schemas/SessionParamsDTO'
+      required:
+        - privileges
+        - username
+        - roles
+        - sessionParams

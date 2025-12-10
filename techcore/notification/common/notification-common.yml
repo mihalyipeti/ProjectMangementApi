@@ -1,0 +1,13 @@
+openapi: 3.0.0
+info:
+  title: ''
+  version: ''
+paths: {}
+components:
+  schemas:
+    NotificationMediaTypeEnum:
+      enum:
+        - EMAIL
+        - PUSH
+        - SMS
+        - IN_APP

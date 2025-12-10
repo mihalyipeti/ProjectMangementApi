@@ -1,0 +1,104 @@
+{
+  "inputs": [
+    {
+      "inputFile": "../common/meta/meta-data.yml"
+    },
+    {
+      "inputFile": "../common/schema/common-schemas.yml"
+    },
+    {
+      "inputFile": "../common/schema/web-security-schemas.yml"
+    },
+    {
+      "inputFile": "../feature/activation/admin-activation.yml"
+    },
+    {
+      "inputFile": "../feature/adminmanagement/admin-management.yml"
+    },
+    {
+      "inputFile": "../feature/applicationpreload/application-preload.yml"
+    },
+    {
+      "inputFile": "../feature/applicationpreload/application-preload-admin.yml"
+    },
+    {
+      "inputFile": "../feature/appversionmanagement/app-version-management.yml"
+    },
+    {
+      "inputFile": "../feature/auditlogmanagement/audit-log-management.yml"
+    },
+    {
+      "inputFile": "../feature/changepassword/change-password.yml"
+    },
+    {
+      "inputFile": "../feature/devicemanagement/device-management.yml"
+    },
+    {
+      "inputFile": "../feature/localemanagement/locale-management.yaml"
+    },
+    {
+      "inputFile": "../feature/login/login.yml"
+    },
+    {
+      "inputFile": "../feature/logout/logout.yml"
+    },
+    {
+      "inputFile": "../feature/notificationhistory/notification-history.yml"
+    },
+    {
+      "inputFile": "../feature/projectmanagement/project-management.yml"
+    },
+    {
+      "inputFile": "../feature/refreshsession/refresh-session.yml"
+    },
+    {
+      "inputFile": "../feature/registration/registration.yml"
+    },
+    {
+      "inputFile": "../feature/registration/registration-mbl.yml"
+    },
+    {
+      "inputFile": "../feature/registration/registration-web.yml"
+    },
+    {
+      "inputFile": "../feature/resetpassword/reset-password.yml"
+    },
+    {
+      "inputFile": "../feature/resetpassword/reset-password-mbl.yml"
+    },
+    {
+      "inputFile": "../feature/resetpassword/reset-password-web.yml"
+    },
+    {
+      "inputFile": "../feature/taskmanagement/task-management.yml"
+    },
+    {
+      "inputFile": "../feature/userrecommendation/user-recommendation.yml"
+    },
+    {
+      "inputFile": "../techcore/captcha/captcha.yml"
+    },
+    {
+      "inputFile": "../techcore/hello/hello.yml"
+    },
+    {
+      "inputFile": "../techcore/hello/hello-mbl.yml"
+    },
+    {
+      "inputFile": "../techcore/hello/hello-web.yml"
+    },
+    {
+      "inputFile": "../techcore/keycloak/keycloak.yml"
+    },
+    {
+      "inputFile": "../techcore/log/logtransfer/log-transfer.yml"
+    },
+    {
+      "inputFile": "../techcore/notification/common/notification-common.yml"
+    },
+    {
+      "inputFile": "../techcore/notification/pushtoken/pushtoken.yml"
+    }
+  ],
+  "output": "../openapi-web.yml"
+}

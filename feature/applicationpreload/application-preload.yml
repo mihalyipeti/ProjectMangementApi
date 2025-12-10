@@ -1,0 +1,14 @@
+openapi: 3.0.0
+info:
+  title: ''
+  version: ''
+paths: {}
+components:
+  schemas:
+    SessionParamsDTO:
+      type: object
+      properties:
+        sessionPeriodInSec:
+          type: integer
+          format: int64
+          example: 600

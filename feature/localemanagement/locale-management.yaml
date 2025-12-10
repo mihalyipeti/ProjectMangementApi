@@ -1,0 +1,26 @@
+openapi: 3.0.0
+info:
+  title: ''
+  version: ''
+tags:
+  - name: Locale management
+    description: Endpoints for locale management
+paths:
+  /api/{channelType}/locale:
+    put:
+      tags:
+        - Locale management
+      summary: Endpoint to set user language preference
+      operationId: setLocale
+      parameters:
+        - name: Accept-Language
+          in: header
+          required: true
+          schema:
+            $ref: '#/components/schemas/LocaleEnum'
+        - $ref: '#/components/parameters/channelType'
+      responses:
+        '201':
+          description: No content
+        '404':
+          $ref: '#/components/responses/NotFound'

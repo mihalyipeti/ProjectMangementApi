@@ -1,0 +1,51 @@
+openapi: 3.0.0
+info:
+  title: ''
+  version: ''
+tags:
+  - name: Keycloak
+    description: Endpoints for user management
+paths:
+  /api/{channelType}/admin/users/batch:
+    parameters:
+      - $ref: '#/components/parameters/channelType'
+    post:
+      operationId: getUsers
+      tags:
+        - Keycloak
+      summary: Get users by ids
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsersResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /api/{channelType}/admin/users:
+    parameters:
+      - $ref: '#/components/parameters/channelType'
+    get:
+      operationId: getAllUsers
+      tags:
+      - Keycloak
+      summary: Get all users
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsersResponse'

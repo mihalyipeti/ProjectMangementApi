@@ -1,0 +1,11 @@
+openapi: 3.0.0
+info:
+  title: Project Management System API
+  description: Project Management System API documentation
+  version: 1.0.0
+  contact:
+    email: mihalyip@edu.bme.hu
+paths: {}
+
+servers:
+  - url: http://localhost:8080

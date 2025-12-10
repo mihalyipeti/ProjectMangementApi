@@ -1,0 +1,37 @@
+openapi: 3.0.0
+info:
+  title: ''
+  version: ''
+tags:
+  - name: Push token
+    description: Endpoints for push token
+paths:
+  /public/api/MBL/push-token:
+    post:
+      tags:
+        - Push token
+      summary: Endpoint for register push token for device
+      operationId: registerPushToken
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PushTokenRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful push token registration
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+components:
+  schemas:
+    PushTokenRequest:
+      type: object
+      properties:
+        pushToken:
+          type: string
+          minLength: 1
+          maxLength: 1000
+      required:
+        - pushToken

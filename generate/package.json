@@ -1,0 +1,18 @@
+{
+  "name": "generate",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "generate:api": "npm run generate:api-web && npm run generate:api-mbl && npm run generate:api-backend",
+    "generate:api-web": "npx openapi-merge-cli --config merge-web.json",
+    "generate:api-mbl": "npx openapi-merge-cli --config merge-mbl.json",
+    "generate:api-backend": "npx openapi-merge-cli --config merge-backend.json"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "multi-file-swagger": "~2.3.0",
+    "openapi-merge-cli": "~1.3.1"
+  }
+}

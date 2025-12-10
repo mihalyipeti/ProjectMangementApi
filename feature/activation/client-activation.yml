@@ -1,0 +1,71 @@
+openapi: 3.0.0
+info:
+  title: ''
+  version: ''
+tags:
+  - name: Client activation
+    description: Endpoints for the client activation
+
+paths:
+  /public/api/{channelType}/client/clients/{activationCode}/activate:
+    parameters:
+      - $ref: '#/components/parameters/channelType'
+    post:
+      tags:
+        - Client activation
+      summary: Client email activation
+      description: Activates the registered client email address
+      operationId: activateClient
+      parameters:
+        - name: activationCode
+          in: path
+          required: true
+          schema:
+            type: string
+            example: 'example-activation-code'
+      responses:
+        '204':
+          description: Successful activation
+        '400':
+          description: Activation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SystemMessageResponse'
+
+  /public/api/{channelType}/client/clients/{activationCode}:
+    parameters:
+      - $ref: '#/components/parameters/channelType'
+    get:
+      tags:
+        - Client activation
+      summary: Get client activation code status
+      description: Returns whether the activation code exists and active
+      operationId: getClientActivationData
+      parameters:
+        - name: activationCode
+          in: path
+          required: true
+          schema:
+            type: string
+            example: 'example-activation-code'
+      responses:
+        '200':
+          description: Returns activation response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClientActivationResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+components:
+  schemas:
+    ClientActivationResponse:
+      type: object
+      properties:
+        activationCodeExist:
+          type: boolean
+          example: true
+      required:
+        - activationCodeExist

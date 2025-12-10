@@ -1,0 +1,31 @@
+openapi: 3.0.0
+info:
+  title: ''
+  version: ''
+tags:
+  - name: HelloWeb
+    description: Endpoints for initalization of application prerequisites for web
+paths:
+  /WEB/hello:
+    post:
+      operationId: helloWeb
+      tags:
+        - HelloWeb
+      summary: Create session for non authenticated user
+      parameters:
+        - name: X-APP-TYPE
+          in: header
+          required: true
+          schema:
+            $ref: '#/components/schemas/ApplicationType'
+          description: Abbreviated name of the application
+        - name: X-APPLICATION-VERSION
+          in: header
+          required: true
+          schema:
+            $ref: '#/components/schemas/ApplicationVersion'
+        - $ref: '#/components/parameters/UserDeviceId'
+      responses:
+        '204':
+          description: Successfully created non authenticated session
+

@@ -1,0 +1,26 @@
+openapi: 3.0.0
+info:
+  title: ''
+  version: ''
+tags:
+  - name: Mobile client registration
+    description: Endpoints for the mobile client
+paths:
+  /public/api/MBL/client/clients:
+    post:
+      tags:
+        - Client registration
+      summary: Mobile client registration
+      description: Mobile client registration
+      operationId: registrationMbl
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClientRegistrationRequest'
+        required: true
+      responses:
+        '201':
+          description: Successful registration
+        '400':
+          $ref: '#/components/responses/BadRequest'

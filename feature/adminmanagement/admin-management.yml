@@ -1,0 +1,179 @@
+openapi: 3.0.0
+info:
+  title: ''
+  version: ''
+tags:
+  - name: Admin management
+    description: Endpoints for the admin management
+paths:
+  /api/WEB/admin/admins:
+    get:
+      tags:
+        - Admin management
+      summary: Endpoint for getting admins
+      operationId: getAdmins
+      parameters:
+        - $ref: '#/components/parameters/Pageable'
+        - $ref: '#/components/parameters/GetAdminsFilters'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      tags:
+        - Admin management
+      summary: Endpoint for creating admin
+      operationId: createAdmin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOrUpdateAdminRequest'
+      responses:
+        '201':
+          description: Admin successfully created
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/WEB/admin/admins/{adminId}:
+    put:
+      tags:
+        - Admin management
+      summary: Endpoint for updating admin
+      operationId: updateAdmin
+      parameters:
+        - name: adminId
+          in: path
+          required: true
+          schema:
+            type: integer
+            example: 6
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOrUpdateAdminRequest'
+      responses:
+        '204':
+          description: Admin successfully updated
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+components:
+  schemas:
+    AdminsResponse:
+      type: object
+      required:
+        - admins
+        - page
+      properties:
+        admins:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminResponse'
+        page:
+          $ref: '#/components/schemas/PageDTO'
+
+    AdminResponse:
+      type: object
+      required:
+        - id
+        - firstName
+        - lastName
+        - email
+        - username
+        - role
+        - active
+      properties:
+        id:
+          type: integer
+          example: 10
+        firstName:
+          type: string
+          example: 'Kovács'
+          minLength: 1
+        lastName:
+          type: string
+          example: 'János'
+          minLength: 1
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+        email:
+          type: string
+          format: email
+          example: example.user@example.com
+        username:
+          type: string
+          minLength: 10
+          maxLength: 11
+        active:
+          type: boolean
+          example: false
+
+    CreateOrUpdateAdminRequest:
+      type: object
+      properties:
+        firstName:
+          type: string
+          example: 'Kovács'
+          minLength: 1
+        lastName:
+          type: string
+          example: 'Béla'
+          minLength: 1
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+        email:
+          type: string
+          format: email
+          example: example.user@example.com
+        username:
+          type: string
+          minLength: 5
+          maxLength: 20
+      required:
+        - firstName
+        - lastName
+        - email
+        - username
+        - role
+
+  parameters:
+    GetAdminsFilters:
+      in: query
+      name: filters
+      schema:
+        type: object
+        properties:
+          firstName:
+            type: string
+          lastName:
+            type: string
+          role:
+            type: array
+            items:
+              $ref: '#/components/schemas/RoleEnum'
+          email:
+            type: string
+          active:
+            type: array
+            items:
+              type: boolean
+

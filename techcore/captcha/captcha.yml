@@ -1,0 +1,21 @@
+openapi: 3.0.0
+info:
+  title: ''
+  version: ''
+paths: {}
+components:
+  schemas:
+    CaptchaVersion:
+      type: string
+      enum:
+        - V2
+        - V3
+
+    CaptchaRequest:
+      type: object
+      properties:
+        captchaResponse:
+          type: string
+          description: Resolved captcha response
+        captchaVersion:
+          $ref: '#/components/schemas/CaptchaVersion'
